@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="아라한 제국의 프롤로그, 월드맵, 동료와 세계관 설정을 한곳에서 찾아보세요.">
+  <meta name="theme-color" content="#102038">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>아라한 아카이브</title>
+  <script defer src="data.js"></script>
+  <script defer src="shell.js"></script>
+  <script defer src="catalog.js"></script>
+</head>
+<body data-page="home">
+  <header data-site-header></header>
+  <main id="main">
+    <section class="hero" aria-labelledby="archive-title">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">아라한 제국 세계관</p>
+          <h1 id="archive-title"><span>아라한</span> <span>아카이브</span></h1>
+          <p>다섯 왕국이 하나의 제국이 되기까지. 통일의 기록을 읽고, 지도를 따라 동료와 주요 거점을 만나보세요.</p>
+          <div class="actions">
+            <a class="button button--brass" href="prologue.html">프롤로그 읽기</a>
+            <a class="button button--on-dark" href="map.html">월드맵 열기</a>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <img src="media/prologue/illustrations/cover.jpg" width="1200" height="800" alt="다섯 왕국의 깃발 앞에 선 한무진" fetchpriority="high">
+          <figcaption class="hero-credit">한무진과 다섯 왕국</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <nav class="archive-index" aria-label="아카이브 둘러보기">
+      <div class="wrap index-links">
+        <a href="map.html"><strong>월드맵</strong><span>도시 · 요새 · 길목</span></a>
+        <a href="characters.html"><strong>동료 인물록</strong><span>여덟 동료의 공개 프로필</span></a>
+        <a href="codex.html?section=monsters"><strong>몬스터 도감</strong><span>지역별 출현 몬스터</span></a>
+        <a href="codex.html?section=guide"><strong>플레이 가이드</strong><span>이동 · 전투 · 성장</span></a>
+      </div>
+    </nav>
+
+    <section class="wrap section" aria-labelledby="home-map-title">
+      <div class="section-title">
+        <h2 id="home-map-title">아리 반도와 그 너머</h2>
+        <a href="codex.html?section=regions" class="text-link">국가·지방 안내</a>
+      </div>
+      <div class="map-promo">
+        <a href="map.html" class="map-promo-image" aria-label="아라한 월드맵 열기"><img src="media/atlas/world-map.jpg" alt="아라한 제국과 주변국을 그린 세계 지도" loading="lazy"></a>
+        <div class="map-promo-copy">
+          <h3>제국과 국경의 거점</h3>
+          <p data-map-count>지도에서 제국의 다섯 지방과 주변 세 국가의 도시·요새·길목을 살펴보세요.</p>
+          <div class="region-links" data-region-links></div>
+          <a class="button" href="map.html">지도 탐색</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="home-characters-title">
+      <div class="section-title">
+        <h2 id="home-characters-title">여정을 함께할 동료들</h2>
+        <a href="characters.html" class="text-link">인물록 전체 보기</a>
+      </div>
+      <div class="portrait-rail" data-home-portraits></div>
+    </section>
+
+    <section class="wrap chronology" aria-labelledby="home-chronology-title">
+      <div>
+        <p class="eyebrow">제국의 연대기</p>
+        <h2 id="home-chronology-title">통일과 침공</h2>
+        <a class="button button--on-dark" href="prologue.html">연대기 읽기</a>
+      </div>
+      <ol>
+        <li><time>제국력 원년</time><p>한무진이 다섯 왕국을 통일하고 아라한 제국을 선포한다.</p></li>
+        <li><time>제국력 203년</time><p>마족의 대규모 침공으로 서리온이 함락된다.</p></li>
+        <li><time>제국력 204년</time><p>중부와 서부의 병력이 단결의 요새를 공동으로 방어한다.</p></li>
+        <li><time>제국력 208년</time><p>황금 이삭 기사단의 순찰대가 누리재로 향한다.</p></li>
+      </ol>
+    </section>
+  </main>
+  <footer data-site-footer></footer>
+</body>
+</html>

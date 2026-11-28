@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="아라한의 몬스터, 전투 직업, 기사단, 국가·지방과 플레이 가이드.">
+  <meta name="theme-color" content="#102038">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>설정 자료 · 아라한 아카이브</title>
+  <script defer src="data.js"></script>
+  <script defer src="shell.js"></script>
+  <script defer src="catalog.js"></script>
+</head>
+<body data-page="codex">
+  <header data-site-header></header>
+  <main id="main">
+    <section class="page-mast">
+      <div class="wrap">
+        <h1>설정 자료</h1>
+        <p>몬스터부터 기사단과 각 지방까지, 아라한을 여행하며 만나는 세계를 찾아보세요.</p>
+      </div>
+    </section>
+    <section class="page-area wrap" aria-label="설정 자료 열람">
+      <nav class="section-nav" data-codex-nav aria-label="자료 분류"></nav>
+      <div data-codex-list>
+        <div class="search-toolbar" data-codex-controls>
+          <label class="control control--search">자료 검색<input type="search" id="codex-search" autocomplete="off"></label>
+          <label class="control" data-codex-region-control>출현 지역<select id="codex-region"><option value="">모든 지역</option></select></label>
+          <p class="result-count" role="status" data-codex-count></p>
+        </div>
+        <h2 class="catalog-heading" data-codex-title></h2>
+        <div data-codex-cards></div>
+      </div>
+      <article class="codex-detail" data-codex-detail hidden></article>
+    </section>
+    <noscript><p class="wrap">설정 자료를 보려면 JavaScript를 켜 주세요.</p></noscript>
+  </main>
+  <footer data-site-footer></footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="아라한에서 여정을 함께할 여덟 동료의 인물록.">
+  <meta name="theme-color" content="#102038">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>동료 인물록 · 아라한 아카이브</title>
+  <script defer src="data.js"></script>
+  <script defer src="shell.js"></script>
+  <script defer src="catalog.js"></script>
+</head>
+<body data-page="characters">
+  <header data-site-header></header>
+  <main id="main">
+    <div data-people-list>
+      <section class="page-mast">
+        <div class="wrap">
+          <p class="eyebrow">아라한의 동료들</p>
+          <h1>동료 인물록</h1>
+          <p>이름과 소속으로 동료를 찾고, 초상을 눌러 프로필을 열 수 있습니다.</p>
+        </div>
+      </section>
+      <section class="page-area wrap" aria-label="동료 목록">
+        <div class="search-toolbar">
+          <label class="control control--search">인물 검색<input type="search" id="people-search" placeholder="이름, 직업 또는 소속" autocomplete="off"></label>
+          <label class="control">직업<select id="people-role"><option value="">모든 직업</option></select></label>
+          <p class="result-count" role="status" data-people-count></p>
+        </div>
+        <div class="card-grid" data-people-cards></div>
+      </section>
+    </div>
+    <article class="wrap detail" data-person-detail hidden></article>
+    <noscript><p class="wrap">인물 검색과 프로필을 보려면 JavaScript를 켜 주세요.</p></noscript>
+  </main>
+  <footer data-site-footer></footer>
+</body>
+</html>
