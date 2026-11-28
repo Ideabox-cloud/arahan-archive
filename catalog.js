@@ -152,9 +152,11 @@
     const main = node('div', {class: 'detail-copy'}, node('h2', {}, entry.name));
     if (entry.regionName) main.append(node('p', {class: 'eyebrow'}, entry.regionName));
     if (entry.symbol) main.append(node('p', {class: 'eyebrow'}, '상징 동물 · ' + entry.symbol));
+    const headquarters = entry.baseName ? (entry.baseLabel || '본부') + ' · ' + entry.baseName : '';
+    if (headquarters && !entry.base) main.append(node('p', {class: 'eyebrow'}, headquarters));
     main.append(paragraphs(entry.description));
     const links = [];
-    if (entry.base) links.push(['본거지 · ' + entry.baseName, placeLink(entry.base)]);
+    if (entry.base) links.push([headquarters, placeLink(entry.base)]);
     if (section === 'regions') links.push(['지도에서 보기', regionLink(entry.id)]);
     if (section === 'monsters' && data.regions.some((region) => region.id === entry.region)) {
       links.push(['출현 지역', regionLink(entry.region)]);
@@ -196,8 +198,14 @@
     container.append(
       node('nav', {class: 'section-nav', 'aria-label': '가이드 목차'},
         data.guide.map((entry) => node('a', {href: '#' + entry.id}, entry.name))),
-      ...data.guide.map((entry) => node('section', {class: 'prose-card', id: entry.id},
-        node('h3', {}, entry.name), paragraphs(entry.description))),
+      ...data.guide.map((entry) => {
+        const copy = entry.blocks?.length
+          ? node('div', {class: 'paragraphs'}, entry.blocks.map(({kind, text}) => kind === 'heading'
+            ? node('h4', {style: 'margin:0;color:var(--navy);line-height:1.55'}, text)
+            : node('p', {style: 'white-space:pre-line'}, text)))
+          : paragraphs(entry.description);
+        return node('section', {class: 'prose-card', id: entry.id}, node('h3', {}, entry.name), copy);
+      }),
     );
     if (location.hash) {
       const sectionId = location.hash.slice(1);
@@ -239,7 +247,7 @@
       const cards = (entries) => node('div', {class: section === 'classes' ? 'record-list' : 'card-grid'},
         entries.map((entry) => record(entry, codexLink(section, entry.id),
           section === 'classes' ? entry.description
-            : entry.baseName ? '본거지 · ' + entry.baseName
+            : entry.baseName ? (entry.baseLabel || '본부') + ' · ' + entry.baseName
             : entry.symbol ? '상징 · ' + entry.symbol : null,
           'h3', section === 'regions' || section === 'orders')));
       if (section === 'monsters' && !region.value) {
