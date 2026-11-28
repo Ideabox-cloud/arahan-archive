@@ -62,10 +62,22 @@
     query('[data-map-count]').textContent = data.places.length + '곳의 거점에서 도시, 요새, 길목의 삽화와 기록을 살펴보세요.';
     query('[data-region-links]').replaceChildren(...data.regions.map((region) =>
       node('a', {href: regionLink(region.id)}, region.name)));
-    query('[data-home-portraits]').replaceChildren(...data.companions.slice(0, 4).map((person) =>
+    query('[data-home-portraits]').replaceChildren(...data.companions.map((person) =>
       node('a', {class: 'portrait-tile', href: personLink(person.id)},
         image(person.image, person.name + ' 초상'),
         node('div', {}, node('strong', {}, person.name), node('span', {}, person.role)))));
+    for (const label of document.querySelectorAll('[data-place-count]')) {
+      const kind = label.dataset.placeCount;
+      const count = kind === 'regions' ? data.regions.length : data.places.filter((entry) => entry.kind === kind).length;
+      label.textContent = count + '곳';
+    }
+    query('[data-home-guide]').replaceChildren(...data.guide.map((entry) => node('a', {
+      href: codexLink('guide') + '#' + encodeURIComponent(entry.id),
+    }, entry.name)));
+    const featured = ['slime', 'stone-golem', 'gargoyle', 'oni', 'succubus'];
+    query('[data-home-monsters]').replaceChildren(...featured.map((id) =>
+      data.monsters.find((entry) => entry.id === id)).filter(Boolean).map((entry) =>
+      record(entry, codexLink('monsters', entry.id), entry.regionName, 'h3', false)));
   }
 
   function record(entry, target, detail, heading, wide) {
